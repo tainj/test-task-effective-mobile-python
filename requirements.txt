@@ -1,0 +1,17 @@
+# Core dependencies
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+asyncpg
+psycopg2-binary
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt
+python-multipart
+pydantic
+pydantic-settings
+email-validator
+python-dotenv
+PyJWT
