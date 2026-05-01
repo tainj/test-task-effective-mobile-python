@@ -28,10 +28,12 @@ class Settings(BaseSettings):
 
     @property
     def get_database_url(self) -> str:
+        """Get database URL for sync driver (psycopg2)."""
         if self.DATABASE_URL:
-            return self.DATABASE_URL
-
-        return f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@localhost:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+            # Remove asyncpg if present
+            return self.DATABASE_URL.replace("+asyncpg", "")
+        
+        return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@localhost:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
 
     @property
     def get_sync_database_url(self) -> str:
@@ -41,7 +43,8 @@ class Settings(BaseSettings):
             return self.DATABASE_URL.replace("+asyncpg", "")
         # Иначе собираем строку с явным указанием psycopg2
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@localhost:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
-
+    
+    
     class Config:
         env_file = ".env"
         extra = "ignore"
