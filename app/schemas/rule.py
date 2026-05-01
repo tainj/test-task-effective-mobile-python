@@ -1,5 +1,6 @@
-from pydantic import BaseModel
 from typing import Optional
+
+from pydantic import BaseModel, ConfigDict
 
 
 class AccessRuleBase(BaseModel):
@@ -19,17 +20,16 @@ class AccessRuleCreate(AccessRuleBase):
 
 
 class AccessRuleUpdate(BaseModel):
-    read_permission: Optional[bool]
-    read_all_permission: Optional[bool]
-    create_permission: Optional[bool]
-    update_permission: Optional[bool]
-    update_all_permission: Optional[bool]
-    delete_permission: Optional[bool]
-    delete_all_permission: Optional[bool]
+    read_permission: Optional[bool] = None
+    read_all_permission: Optional[bool] = None
+    create_permission: Optional[bool] = None
+    update_permission: Optional[bool] = None
+    update_all_permission: Optional[bool] = None
+    delete_permission: Optional[bool] = None
+    delete_all_permission: Optional[bool] = None
 
 
 class AccessRuleResponse(AccessRuleBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    model_config = ConfigDict(from_attributes=True)

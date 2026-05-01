@@ -11,5 +11,5 @@ class Role(Base):
     name = Column(String(50), nullable=False, unique=True)
     description = Column(String(255), nullable=True)
 
-    users = relationship('User', back_populates='role', cascade='all, delete-orphan')
+    users = relationship('User', back_populates='role')
     rules = relationship('AccessRoleRule', back_populates='role', cascade='all, delete-orphan')

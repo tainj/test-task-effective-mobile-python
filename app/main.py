@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.endpoints import auth
+from app.api.endpoints import roles
+from app.api.endpoints import rules
 
 app = FastAPI(
     title="RBAC Authentication & Authorization System",
@@ -20,6 +22,8 @@ app.add_middleware(
 
 # Include auth router
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(roles.router)
+app.include_router(rules.router)
 
 
 @app.get("/health")

@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field
 from typing import Optional
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class RoleCreate(BaseModel):
@@ -17,19 +18,4 @@ class RoleResponse(BaseModel):
     name: str
     description: Optional[str] = None
 
-    class Config:
-        orm_mode = True
-from pydantic import BaseModel
-
-class RoleBase(BaseModel):
-    name: str
-    description: str | None = None
-
-class RoleCreate(RoleBase):
-    pass
-
-class RoleUpdate(RoleBase):
-    pass
-
-class RoleResponse(RoleBase):
-    id: int
+    model_config = ConfigDict(from_attributes=True)

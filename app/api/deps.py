@@ -75,3 +75,14 @@ def require_permission(element_name: str, action: str):
         return True
 
     return _dependency
+
+
+def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    """Require admin role for protected admin endpoints."""
+    role = getattr(current_user, "role", None)
+    if not role or role.name != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin access required",
+        )
+    return current_user
