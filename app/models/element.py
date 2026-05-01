@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String
+from sqlalchemy.orm import relationship
 
 from . import Base
 
@@ -10,4 +11,4 @@ class BusinessElement(Base):
     name = Column(String(100), nullable=False, unique=True)
     description = Column(String(255), nullable=True)
 
-    rules = []
+    rules = relationship('AccessRoleRule', back_populates='element', cascade='all, delete-orphan')

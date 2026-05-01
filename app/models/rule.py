@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Boolean, ForeignKey
+from sqlalchemy import Column, Integer, Boolean, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import relationship
 
 from . import Base
@@ -6,6 +6,9 @@ from . import Base
 
 class AccessRoleRule(Base):
     __tablename__ = "access_roles_rules"
+    __table_args__ = (
+        UniqueConstraint('role_id', 'element_id', name='uq_access_roles_rules_role_element'),
+    )
 
     id = Column(Integer, primary_key=True)
     role_id = Column(Integer, ForeignKey('roles.id'), nullable=False)

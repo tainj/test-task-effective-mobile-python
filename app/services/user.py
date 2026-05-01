@@ -28,6 +28,7 @@ class UserService:
         user = User(
             first_name=user_data.first_name,
             last_name=user_data.last_name,
+            middle_name=user_data.middle_name,
             email=user_data.email,
             password_hash=get_password_hash(user_data.password),
             is_active=True,
