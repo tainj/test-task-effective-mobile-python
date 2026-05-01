@@ -21,7 +21,7 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
 
     # Время жизни токена (из конфига или по умолчанию)
     expire = datetime.now(timezone.utc) + (
-        expires_delta or settings.get_access_token_expire_delta()
+        expires_delta or settings.get_access_token_expire_delta
     )
 
     to_encode.update({"exp": expire})

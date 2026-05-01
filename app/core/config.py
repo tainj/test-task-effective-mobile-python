@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     POSTGRES_USER: str = "postgres"
     POSTGRES_PASSWORD: str = "postgres"
     POSTGRES_DB: str = "app_db"
+    POSTGRES_HOST: str = "postgres"  # Docker: "postgres", локал: "localhost"
     POSTGRES_PORT: int = 5432
 
     # Строка подключения
@@ -33,7 +34,7 @@ class Settings(BaseSettings):
             # Remove asyncpg if present
             return self.DATABASE_URL.replace("+asyncpg", "")
         
-        return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@localhost:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
 
     @property
     def get_sync_database_url(self) -> str:
@@ -42,7 +43,7 @@ class Settings(BaseSettings):
         if self.DATABASE_URL:
             return self.DATABASE_URL.replace("+asyncpg", "")
         # Иначе собираем строку с явным указанием psycopg2
-        return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@localhost:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
+        return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     
     
     class Config:
