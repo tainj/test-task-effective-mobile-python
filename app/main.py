@@ -13,6 +13,35 @@ app = FastAPI(
     description="Custom authentication and role-based access control API",
 )
 
+# Save the original openapi method before overriding
+original_openapi = app.openapi
+
+def custom_openapi():
+    """Add Bearer token authentication to OpenAPI schema."""
+    if app.openapi_schema:
+        return app.openapi_schema
+    
+    # Get the original OpenAPI schema
+    openapi_schema = original_openapi()
+    
+    # Ensure components exist
+    if "components" not in openapi_schema:
+        openapi_schema["components"] = {}
+    
+    # Add Bearer token authentication
+    openapi_schema["components"]["securitySchemes"] = {
+        "Bearer": {
+            "type": "http",
+            "scheme": "bearer",
+            "bearerFormat": "JWT",
+            "description": "Enter your JWT token (without 'Bearer ' prefix)",
+        }
+    }
+    
+    app.openapi_schema = openapi_schema
+    return app.openapi_schema
+
+app.openapi = custom_openapi
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
