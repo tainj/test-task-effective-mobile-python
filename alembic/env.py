@@ -1,9 +1,9 @@
-import os
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import create_engine
 
+from app.core.config import settings
 from app.models import Base
 
 config = context.config
@@ -11,17 +11,8 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Use sync database URL for Alembic
-url = os.getenv("DATABASE_URL")
-if url:
-    url = url.replace("+asyncpg", "")
-else:
-    user = os.getenv("POSTGRES_USER", "postgres")
-    password = os.getenv("POSTGRES_PASSWORD", "postgres")
-    host = os.getenv("POSTGRES_HOST", "localhost")
-    port = os.getenv("POSTGRES_PORT", "5432")
-    db = os.getenv("POSTGRES_DB", "postgres")
-    url = f"postgresql://{user}:{password}@{host}:{port}/{db}"
+# Use the same sync database URL as the application.
+url = settings.get_sync_database_url
 
 config.set_main_option("sqlalchemy.url", url)
 target_metadata = Base.metadata
