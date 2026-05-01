@@ -115,13 +115,6 @@ P.S. Даже если не удастся полностью выполнить
   - delete boolean
   - delete_all boolean
 
-- (опционально) sessions
-  - id PK
-  - user_id FK -> users.id
-  - session_token
-  - expires_at
-  - created_at
-
 Инструкции по миграциям и запуску
 ---------------------------------
 

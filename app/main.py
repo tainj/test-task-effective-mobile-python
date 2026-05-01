@@ -37,6 +37,8 @@ def custom_openapi():
             "description": "Enter your JWT token (without 'Bearer ' prefix)",
         }
     }
+    # Require Bearer token globally so Swagger UI sends Authorization header
+    openapi_schema["security"] = [{"Bearer": []}]
     
     app.openapi_schema = openapi_schema
     return app.openapi_schema
