@@ -5,6 +5,7 @@ from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models import User
 from app.services.user import UserService
+from app.services.authorization import AuthorizationService
 
 
 def get_current_user(
@@ -58,3 +59,19 @@ def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail=f"Invalid token: {str(e)}",
         )
+
+
+def require_permission(element_name: str, action: str):
+    """Dependency factory that enforces RBAC permission for the current user.
+
+    Usage: Depends(require_permission('items','read'))
+    """
+
+    def _dependency(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+        authz = AuthorizationService(db)
+        allowed = authz.has_permission(current_user, element_name, action)
+        if not allowed:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Permission denied")
+        return True
+
+    return _dependency
